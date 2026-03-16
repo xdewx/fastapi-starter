@@ -1,0 +1,7 @@
+
+services:
+  app:
+    image: fastapi-starter
+    build: .
+    ports:
+      - 8000:8000
