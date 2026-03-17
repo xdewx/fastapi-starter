@@ -4,6 +4,7 @@ datas=[
     ("src/conf","conf"),
     ("src/my_sdk","my_sdk"),
     ("src/biz","biz"),
+    ("src/middleware","middleware"),
     ("alembic","alembic"),
     ("alembic.ini","."),
     ("sidecar","sidecar"),

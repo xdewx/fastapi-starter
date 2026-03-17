@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from typer import Typer
 
@@ -14,12 +14,26 @@ sys.path.append(str(Path(__file__).parent / "src"))
 # print(sys.path)
 
 from biz import demo_biz_add
-
-app = FastAPI()
-app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
-
+from middleware import add_all_middleware
 
 cmd = Typer()
+app = FastAPI()
+add_all_middleware(app, strict=True)
+
+
+@app.get("/ping")
+@app.state.limiter.limit("5/minute")
+async def ping(request: Request) -> str:
+    return "pong"
+
+
+@app.on_event("startup")
+async def on_startup():
+    pass
+
+
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
+
 
 @cmd.command()
 def add(a: int, b: int) -> int:
